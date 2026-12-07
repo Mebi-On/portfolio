@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chukwudumebi Onwusah · Developer</title>
+<meta name="description" content="Chukwudumebi Onwusah — software developer in Lagos. A playable terminal-style portfolio.">
+<meta property="og:title" content="Chukwudumebi Onwusah · Developer">
+<meta property="og:description" content="A playable terminal-style developer portfolio.">
+<meta name="theme-color" content="#0c120b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230c120b'/%3E%3Cpath d='M3 4l4 4-4 4' stroke='%231dff86' stroke-width='2' fill='none'/%3E%3Crect x='8' y='11' width='5' height='2' fill='%231dff86'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, nerdy, confident — a portfolio you play like a level-up screen.
+   IDEA: a wrist-computer stat screen on a worn VHS tape: one framed screen per menu.
+   PICTURE: the framed screen itself — selectable list left, pixel icon and description right.
+   COLOUR and TYPE: phosphor green on dark olive glass, inverted green highlight; Share Tech Mono throughout, VT323 for the HUD.
+   LAYOUT: tab row, one fixed-height screen (no page scroll on desktop), status bar along the bottom; stacks under 760px. */
+:root{color-scheme:dark;--g:#1dff86;--g2:#14b862;--g3:#0b5a31;--bg:#0b120c;--panel:#0d1a12;--ink:#1dff86}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(900px 500px at 70% 0%,#2b3a24,transparent 70%),radial-gradient(800px 500px at 10% 100%,#24301c,transparent 70%),#0c120b;color:var(--g);font:17px/1.45 'Share Tech Mono',ui-monospace,monospace;overflow-x:clip;display:flex;flex-direction:column;align-items:center;padding:clamp(12px,3vh,32px) max(3vw,12px)}
+.vhs{text-shadow:1px 0 0 #ff2a5a55,-1px 0 0 #2ab8ff55,0 0 6px #1dff8666}
+/* VHS overlay */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+.fx.scan{background:repeating-linear-gradient(0deg,#0000 0 2px,#00000038 2px 3px)}
+.fx.noise{opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(3) infinite}
+.fx.track{background:linear-gradient(180deg,#0000 0,#ffffff0d 45%,#ffffff1a 50%,#ffffff0d 55%,#0000 100%);height:90px;animation:roll 9s linear infinite;top:-90px;bottom:auto}
+.fx.vig{background:radial-gradient(ellipse at center,#0000 55%,#000a 100%)}
+.osd{position:fixed;top:14px;right:18px;z-index:21;font:22px/1 VT323,monospace;color:#e8ffe8;text-shadow:2px 0 #ff2a5a88,-2px 0 #2ab8ff88;pointer-events:none;opacity:.8}
+.osd.l{left:18px;right:auto}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-8px,4px)}66%{transform:translate(5px,-6px)}}
+@keyframes roll{to{transform:translateY(calc(100vh + 180px))}}
+@keyframes jit{0%,96%,100%{transform:none}97%{transform:translateX(2px) skewX(.4deg)}98%{transform:translateX(-2px)}}
+.wrap{width:100%;max-width:1180px;animation:jit 6s infinite}
+@media(prefers-reduced-motion:reduce){.fx.noise,.fx.track,.wrap,.icon svg{animation:none!important}}
+/* tabs */
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2px;margin:0 0 14px}
+nav button{font:inherit;font-size:17px;letter-spacing:.02em;background:none;border:0;color:var(--g2);padding:6px 12px;min-height:44px;cursor:pointer;border-bottom:2px solid transparent}
+nav button[aria-current=page]{color:var(--g);border-color:var(--g)}
+nav button:hover{color:var(--g)}
+nav button:focus-visible,.list button:focus-visible,.act:focus-visible,.cbtn:focus-visible{outline:2px dashed var(--g);outline-offset:2px}
+nav .done::after{content:"*";color:var(--g)}
+/* screen */
+.screen{position:relative;background:#0d1a12e6;border-radius:6px;padding:clamp(30px,4vw,48px) clamp(18px,4vw,56px) 70px;min-height:min(640px,calc(100vh - 140px));box-shadow:0 30px 80px #000a}
+.frame{position:absolute;inset:18px;pointer-events:none}
+.frame::before{content:"";position:absolute;left:0;right:0;top:0;height:56px;border:2px solid var(--g);border-bottom:0}
+.frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;border:2px solid var(--g);border-top:0}
+.title{position:absolute;top:2px;left:clamp(40px,5vw,64px);background:#0e1b13;padding:0 16px;font-size:clamp(24px,3vw,32px);letter-spacing:.04em;z-index:1;white-space:nowrap}
+.acts{position:absolute;top:44px;right:clamp(28px,4vw,56px);display:flex;flex-direction:column;align-items:flex-end;gap:2px;z-index:2}
+.act{font:inherit;font-size:17px;background:none;border:0;color:var(--g);cursor:pointer;min-height:36px;padding:0 4px}
+.act b{font-weight:400;display:inline-block;border:2px solid var(--g);border-left:0;border-radius:0 12px 12px 0;padding:0 5px;margin-left:10px}
+.act:hover{background:#1dff8622}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);margin-top:28px;position:relative}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:stretch}.list li>button:first-child{flex:1}
+.list button{display:grid;grid-template-columns:minmax(0,1fr) auto 4ch;gap:12px;align-items:center;width:100%;font:inherit;font-size:clamp(17px,1.8vw,20px);color:var(--g);background:none;border:0;padding:5px 12px;min-height:44px;text-align:left;cursor:pointer}
+.list button .tag{font-size:13px;border:1.5px solid currentColor;border-radius:3px;padding:0 4px;opacity:.85}
+.list button .v{text-align:right}
+.list.kv button{grid-template-columns:auto minmax(0,1fr) 1.2em}
+.list.kv .v{overflow-wrap:anywhere}.list .pm{text-align:right;opacity:.7}
+.list .go{flex:none;width:52px;display:grid;place-items:center;font-size:22px;color:var(--g);text-decoration:none;border-left:1px solid var(--g3)}
+.list .go:hover,.list .go:focus-visible{background:var(--g);color:#06120a;text-shadow:none;outline:none}
+.list li.sel{background:var(--g)}.list li.sel>*{color:#06120a;text-shadow:none}
+.list li.sel .go{border-color:#06120a55}
+.list button:hover{background:#1dff8633;color:var(--g)}
+.list li.sel button:hover{background:none;color:#06120a}
+.sub{display:flex;gap:4px;margin:0 0 12px}
+.sub button{font:inherit;font-size:15px;background:none;color:var(--g2);border:2px solid var(--g3);padding:2px 12px;min-height:38px;cursor:pointer}
+.sub button[aria-pressed=true]{color:#06120a;background:var(--g);border-color:var(--g);text-shadow:none}
+.list .empty{padding:10px 12px;color:var(--g2);border:2px dashed var(--g3)}
+.soon{font-size:12px;border:1.5px solid currentColor;padding:0 4px;border-radius:3px}
+/* quest card */
+.status button{font:inherit;color:var(--g);background:none;border:0;cursor:pointer;padding:4px 6px;min-height:40px;display:flex;align-items:center;gap:10px}
+.status button:hover,.status button[aria-expanded=true]{background:#1dff8622}
+.status .xp{flex:1}
+.qcard{position:absolute;left:clamp(30px,4vw,56px);bottom:74px;width:min(460px,calc(100% - 60px));background:#0a150e;border:2px solid var(--g);padding:16px 18px;z-index:6;box-shadow:0 20px 40px #000c;display:none;max-height:calc(100% - 110px);overflow-y:auto}
+.qcard.on{display:block}
+.qcard h3{margin:0 0 4px;font-weight:400;font-size:20px}
+.qcard .dim{color:var(--g2);font-size:14px;margin:0 0 10px}
+.qcard ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.qcard li{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:8px;font-size:15px}
+.qcard li small{grid-column:2;color:var(--g2);font-size:13px}
+.qcard li.ok{color:var(--g2);text-decoration:line-through}
+.qcard li.ok small{display:none}
+
+.side{display:flex;flex-direction:column;gap:18px}
+.icon{height:210px;display:grid;place-items:center}
+.icon svg{height:100%;filter:drop-shadow(0 0 10px #1dff8688);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.desc{position:relative;border-top:2px solid var(--g);padding:14px 0 0;font-size:clamp(16px,1.6vw,19px);line-height:1.55;min-height:180px}
+.desc::after{content:"";position:absolute;right:0;top:-2px;height:36px;border-right:2px solid var(--g)}
+.desc p{margin:0 0 10px;max-width:46ch}
+.desc .dim{color:var(--g2)}
+.desc a{color:var(--g)}
+.cbtn{font:inherit;font-size:15px;background:none;color:var(--g);border:2px solid var(--g);padding:4px 12px;min-height:40px;cursor:pointer;margin-top:4px}
+.cbtn:hover{background:var(--g);color:#06120a;text-shadow:none}
+.meter{height:12px;border:2px solid var(--g);margin:6px 0 12px;max-width:320px}.meter i{display:block;height:100%;background:var(--g)}
+/* status bar */
+.status{position:absolute;left:clamp(30px,4vw,56px);right:clamp(30px,4vw,56px);bottom:26px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:16px}
+.status .xp{flex:1;display:flex;align-items:center;gap:10px;min-width:160px}
+.xpbar{flex:1;height:12px;border:2px solid var(--g);max-width:340px}.xpbar i{display:block;height:100%;width:0;background:var(--g);transition:width .5s}
+/* terminal screen */
+.term{grid-column:1/-1;height:min(400px,50vh);margin-top:56px;display:flex;flex-direction:column;position:relative}
+#out{flex:1;overflow-y:auto;padding-right:6px;scrollbar-color:var(--g3) transparent;font-size:16px}
+#out p{margin:0 0 3px;white-space:pre-wrap;overflow-wrap:anywhere}
+#out .dim{color:var(--g2)}#out .c{text-decoration:underline dotted;cursor:pointer}
+.in{display:flex;gap:10px;align-items:center;border-top:2px solid var(--g3);padding-top:8px}
+.in label{white-space:nowrap}
+#cmd{flex:1;background:none;border:0;color:var(--g);font:inherit;font-size:17px;outline:none;caret-color:var(--g);text-shadow:inherit;padding:6px 0}
+#game{position:absolute;inset:0;display:none;background:#0d1a12;place-items:center;z-index:3}
+#game.on{display:grid}
+#game canvas{height:88%;aspect-ratio:1;border:2px solid var(--g);image-rendering:pixelated}
+#game p{position:absolute;bottom:-4px;margin:0;font-size:14px;color:var(--g2)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--g);color:#06120a;padding:8px 16px;transition:.35s;z-index:30;font-size:16px;max-width:90vw}
+#toast.on{transform:translate(-50%,0);opacity:1}
+@media(max-width:760px){
+ body{padding:40px 10px 10px}.osd{font-size:17px;top:10px}
+ .grid{grid-template-columns:minmax(0,1fr);margin-top:56px;gap:14px}
+ .side{order:-1;flex-direction:row;gap:14px}.icon{height:96px;flex:none;width:96px}.desc{min-height:0;flex:1;font-size:15px;padding-top:10px}
+ .acts{top:40px;flex-direction:row;left:28px;right:auto}
+ .list button{min-height:40px;padding:3px 10px}
+ .screen{padding:30px 22px 110px}.title{left:30px;font-size:21px;padding:0 10px}
+ .term{height:56vh;margin-top:0}
+ .status .xp{flex-basis:100%}.status .xpbar{min-width:60px}.status{bottom:22px}.qcard{bottom:118px}
+ nav{padding-left:0}nav button{font-size:15px;padding:6px 8px}
+}
+@media(max-width:430px){.side{flex-direction:column}.icon{width:auto;height:84px}}
+</style>
+</head>
+<body class="vhs">
+<div class="osd l">PLAY ▶</div><div class="osd" id="clock">SP 00:00:00</div>
+<div class="wrap">
+  <nav id="nav" aria-label="Main menu"></nav>
+  <section class="screen" aria-live="polite">
+    <div class="frame"></div>
+    <div class="title" id="title">WELCOME TO LEVEL 1</div>
+    <div class="acts"><button class="act" id="prev">Prev <b>A</b></button><button class="act" id="next">Next <b>D</b></button></div>
+    <div class="grid" id="grid"></div>
+    <div class="status"><button class="xp" data-q aria-expanded="false" aria-controls="qcard"><span id="lv">LVL 1</span> XP <span class="xpbar"><i id="xpb"></i></span> <span id="xpt">0/145</span> <span aria-hidden="true">▴</span></button><button data-q aria-expanded="false" aria-controls="qcard"><span id="qs">QUESTS 0/8</span> <span aria-hidden="true">▴</span></button></div>
+    <div class="qcard" id="qcard" role="region" aria-label="Quest log"></div>
+  </section>
+</div>
+<div class="fx scan"></div><div class="fx noise"></div><div class="fx track"></div><div class="fx vig"></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const ME={name:"Chukwudumebi Onwusah",role:"Software developer",loc:"Lagos, Nigeria",email:"dumebionwusah@gmail.com",gh:"github.com/Mebi-On",li:"linkedin.com/in/chukwudumebi-onwusah"};
+const S={
+ about:{t:"About",ic:"person",kv:1,items:[
+  {k:"Name",v:"Chukwudumebi",f:"Chukwudumebi Onwusah",d:"<p>Chukwudumebi Onwusah — Mebi-On on GitHub.</p>"},
+  {k:"Class",v:"Developer",f:"Software developer",d:"<p>Software developer working across Python, Java, Flutter, Node.js, PHP, TypeScript and React, with an engineering background from Carleton University. Brings a strong work ethic, commitment and integrity built through internships and academic work.</p>"},
+  {k:"Experience",v:"Since 2016",f:"IT since 2016 · dev since 2021",d:"<p>Started out heading the IT department at Dominion City, interned at Microsoft Nigeria and Frog Technologies, and most recently helped maintain a live app at BleeQ.</p>"},
+  {k:"Base",v:"Lagos",f:"Lagos, Nigeria · UTC+1",d:"<p>Based in Lagos, Nigeria (West Africa Time, UTC+1).</p>"},
+  {k:"Training",v:"Semicolon",f:"Semicolon Native · 2026",d:"<p>Software engineering training at Semicolon (Native programme), graduating in 2026.</p>"},
+  {k:"Education",v:"Carleton",f:"B.Eng. Mechanical, Carleton · 2025",d:"<p>Bachelor's in Mechanical Engineering at Carleton University, graduating 2025. Honour graduate in high school.</p>"}]},
+ projects:{t:"Projects",ic:"folder",tabs:{live:"Live",soon:"Coming soon"},items:[
+  {k:"Weather App",ind:"Weather & Utilities",u:"",d:"<p>A weather app for checking current conditions and the forecast for your location.</p>"},
+  {k:"Photo Delivery",ind:"Media & Photography",u:"",d:"<p>A photo delivery app for sending finished photos to clients.</p>"},
+  {k:"Clothes Drop",ind:"Fashion & Retail",u:"",d:"<p>Clothes Drop — a clothing drop site for showcasing and releasing new pieces.</p>"}],soon:[],
+  empty:{live:"Live projects are on the way — links will be added here soon.",soon:"Upcoming projects will be listed here."}},
+ industries:{t:"Industries",ic:"factory",items:[
+  {k:"Weather & Utilities",d:"<p>Everyday tools people check daily — quick, reliable and easy to read.</p>"},
+  {k:"Media & Photography",d:"<p>Products for creators and photographers to share and deliver their work.</p>"},
+  {k:"Fashion & Retail",d:"<p>Storefronts and drops for clothing brands and online sellers.</p>"},
+  {k:"Fintech",d:"<p>Payments, savings and money tools.</p>"},
+  {k:"Health",d:"<p>Tools for clinics, patients and wellbeing.</p>"}]},
+ skills:{t:"Skills",ic:"chip",items:[
+  {k:"TypeScript",v:75,tag:"TAG",d:"<p>Typed JavaScript for safer, easier-to-maintain front-end and back-end code.</p>"},
+  {k:"React",v:75,tag:"TAG",d:"<p>Building interactive, component-based user interfaces for the web.</p>"},
+  {k:"Node.js",v:70,tag:"TAG",d:"<p>JavaScript on the server: APIs, services and tooling.</p>"},
+  {k:"HTML & CSS",v:80,d:"<p>Structuring and styling responsive web pages.</p>"},
+  {k:"Python",v:70,d:"<p>Scripting, automation and general-purpose programming.</p>"},
+  {k:"Java",v:65,d:"<p>Object-oriented programming and backend fundamentals.</p>"},
+  {k:"PHP",v:60,d:"<p>Server-side web development — used to build a time-management app during the Frog Technologies internship.</p>"},
+  {k:"Flutter",v:60,d:"<p>Cross-platform mobile apps from a single codebase.</p>"}]},
+ experience:{t:"Experience",ic:"case",items:[
+  {k:"Build 4 Balance",v:"2025",d:"<p>July — November 2025</p><p class='dim'>Fixed bugs and assisted in maintaining a live app in production.</p>"},
+  {k:"Frog Technologies",v:"2021",d:"<p>Intern · July — October 2021</p><p class='dim'>Built a simple PHP time-management app, and reviewed tasks during daily stand-ups for a 6-person dev team.</p>"},
+  {k:"Microsoft Nigeria",v:"2017",d:"<p>Intern · July — August 2017</p><p class='dim'>Coordinated 2 trainings by the Azure team for the Microsoft partner ecosystem, and supported office administration.</p>"},
+  {k:"Dominion City",v:"2016",d:"<p>Head, IT Department · July 2016 — October 2019</p><p class='dim'>Managed IT equipment and setup for church services and teen programmes, mentored 3 people in the department, and built annual IT strategies with the teen pastor to improve engagement and delivery.</p>"}]},
+ contact:{t:"Contact",ic:"radio",kv:1,items:[
+  {k:"Email",v:"dumebi…",f:ME.email,d:`<p>Get in touch about roles, projects or collaborations.</p><button class="cbtn" data-copy="${ME.email}">Copy address</button>`},
+  {k:"GitHub",v:"@Mebi-On",f:ME.gh,d:`<p>Code and projects.</p><p><a href="https://${ME.gh}" target="_blank" rel="noopener">Open GitHub ↗</a></p>`},
+  {k:"LinkedIn",v:"/in/chukwudumebi…",f:ME.li,d:`<p>Full work history and profile.</p><p><a href="https://${ME.li}" target="_blank" rel="noopener">Open LinkedIn ↗</a></p>`},
+  {k:"Location",v:"Lagos",f:ME.loc+" · UTC+1",d:"<p>Based in Lagos, Nigeria (West Africa Time, UTC+1). Open to working remotely.</p>"}]},
+ terminal:{t:"Terminal",ic:"term"}};
+const ORDER=Object.keys(S);
+const DONATE=""; // paste the donation link here
+const dbtn=l=>DONATE?`<a class="cbtn" href="${DONATE}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">${l} ↗</a>`:`<button class="cbtn" data-pending data-msg="Donation link coming soon">${l}</button>`;
+S.donate={t:"Donate",ic:"coin",items:[
+  {k:"Buy me a coffee",v:"$",d:`<p>You found the secret vault. A small tip fuels the next late-night build.</p>${dbtn("Donate")}`},
+  {k:"Back a project",v:"$$",d:`<p>Help keep projects like Weather App, Photo Delivery and Clothes Drop running and growing.</p>${dbtn("Support a project")}`},
+  {k:"Free ways to help",v:"0",d:`<p>Star a repo, share this portfolio, or send feedback — it all helps.</p><p><a href="https://${ME.gh}" target="_blank" rel="noopener">${ME.gh} ↗</a></p>`}]};
+S.industries.items.forEach(it=>{const ps=S.projects.items.map((p,i)=>[p,i]).filter(([p])=>p.ind===it.k);it.v=ps.length;
+ it.d+=ps.length?`<p class="dim">Projects:</p><p>${ps.map(([p,i])=>`<button class="cbtn" data-jump="${i}">${p.k} →</button>`).join(" ")}</p>`:`<p class="dim">No projects in this industry yet.</p>`});
+const ICONS={
+ person:["....####....","...######...","...#.##.#...","...######...","....#..#....",".....##.....","..########..",".##########.",".##.####.##.",".##.####.##.","....#..#....","...##..##..."],
+ folder:["............",".####.......","#....#####..","#.........#.","###########.","#.........#.","#.#######.#.","#.........#.","#.#####...#.","#.........#.","###########.","............"],
+ chip:["..#.#.#.#...",".#########..","##.......##.",".#.#####.#..","##.#...#.##.",".#.#.#.#.#..","##.#...#.##.",".#.#####.#..","##.......##.",".#########..","..#.#.#.#...","............"],
+ case:["............","....####....","...#....#...",".##########.","#..........#","#..........#","#####..#####","#....##....#","#..........#","#..........#",".##########.","............"],
+ factory:["..........#.","..........#.","#.........#.","##...##...#.","###..###..#.","####.####.##","############","#..#..#..#.#","#..#..#..#.#","############","#.##.##.##.#","############"],
+ coin:["...######...","..#......#..",".#...##...#.","#...####...#","#..##......#","#...###....#","#.....##...#","#......##..#","#..####....#",".#...##...#.","..#......#..","...######..."],
+ radio:[".....#......","..#..#..#...",".#..###..#..","#..#.#.#..#.",".#..###..#..","..#..#..#...",".....#......","....###.....","....#.#.....","...#...#....","..#######...",".#.......#.."]};
+const Q=[["about","Read the profile",15,"Open the About screen"],["projects","Inspect the project vault",15,"Open the Projects screen"],["industries","Survey the industries",15,"Open the Industries screen"],["skills","Scan the skill tree",15,"Open the Skills screen"],["experience","Review the work log",15,"Open the Experience screen"],["contact","Find the comms channel",15,"Open the Contact screen"],["terminal","Boot the terminal",15,"Open the Terminal screen"],["play","Beat snake (score 5+)",25,"Type play in the Terminal"],["secret","Find a hidden command",30,"Try what a sysadmin, a tired dev or a recruiter might type"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let xp=0,done=new Set(),cur="about",sel=0,open=0,tab="live",hist=[],hi=0,log=[];
+try{const s=JSON.parse(localStorage.getItem("tq2")||"{}");xp=s.xp||0;done=new Set(s.done||[])}catch(e){}
+const save=()=>{try{localStorage.setItem("tq2",JSON.stringify({xp,done:[...done]}))}catch(e){}};
+const TOT=Q.reduce((a,q)=>a+q[2],0);
+const lvl=()=>Math.min(6,1+Math.floor(xp/30));
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2400)}
+function quest(id){if(done.has(id))return;const q=Q.find(q=>q[0]===id);if(!q)return;const before=lvl();done.add(id);xp+=q[2];save();hud();
+ toast(lvl()>before?`LEVEL UP! Welcome to level ${lvl()}`:`+${q[2]} XP — ${q[1]}`);if(cur==="terminal")print(`★ Quest complete: ${q[1]} (+${q[2]} XP)`)}
+function hud(){$("#title").textContent=`WELCOME TO LEVEL ${lvl()}`;$("#lv").textContent=`LVL ${lvl()}`;$("#xpb").style.width=Math.round(xp/TOT*100)+"%";$("#xpt").textContent=`${xp}/${TOT}`;$("#qs").textContent=`QUESTS ${done.size}/${Q.length}`;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("done",done.has(b.dataset.s)));
+ const left=Q.filter(q=>!done.has(q[0]));
+ $("#qcard").innerHTML=`<h3>Level ${lvl()} · ${xp}/${TOT} XP</h3><p class="dim">${left.length?left.length+" quest"+(left.length>1?"s":"")+" remaining · "+(30-xp%30)+" XP to next level":"All quests complete — you've reached root."}</p><ul>${[...left,...Q.filter(q=>done.has(q[0]))].map(q=>`<li class="${done.has(q[0])?"ok":""}"><span>${done.has(q[0])?"■":"□"}</span><span>${q[1]}</span><span>+${q[2]}</span><small>${q[3]}</small></li>`).join("")}</ul>`}
+function qtoggle(on){const c=$("#qcard");on=on??!c.classList.contains("on");c.classList.toggle("on",on);document.querySelectorAll("[data-q]").forEach(b=>b.setAttribute("aria-expanded",on))}
+function svgIcon(n){const r=ICONS[n];return `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r.map((row,y)=>[...row].map((c,x)=>c==="#"?`<rect x="${x}" y="${y}" width="1" height="1" fill="#1dff86"/>`:"").join("")).join("")}</svg>`}
+
+function go(id,focus){if(!S[id])id="about";cur=id;sel=0;open=0;qtoggle(false);
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.s===id?"page":"false"));
+ if(location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);
+ const g=$("#grid");
+ if(id==="terminal"){g.innerHTML=`<div class="term"><div id="out" role="log"></div><div class="in"><label for="cmd">visitor@mebi:~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div id="game"><canvas id="cv" width="20" height="20" aria-label="Snake game"></canvas><p>arrows / swipe · esc quits</p></div></div>`;
+  if(!log.length){print(`MEBI-OS v2.6 · ${ME.name}, ${ME.role}`);print("Type 'help' for commands, or 'play' for snake.","dim")}else $("#out").innerHTML=log.join("");
+  $("#out").scrollTop=1e9;if(matchMedia("(min-width:761px)").matches)$("#cmd").focus()}
+ else{const s=S[id];g.innerHTML=`<div>${s.tabs?`<div class="sub">${Object.entries(s.tabs).map(([k,l])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${l}</button>`).join("")}</div>`:""}<ul class="list${s.kv?" kv":""}" id="list" aria-label="${s.t}"></ul></div><div class="side"><div class="icon">${svgIcon(s.ic)}</div><div class="desc" id="desc"></div></div>`;
+  pick(0,focus)}
+ quest(id)}
+const items=()=>S[cur].tabs&&tab==="soon"?S[cur].soon:S[cur].items;
+function rows(){const s=S[cur],L=items();if(!L.length){$("#list").innerHTML=`<li class="empty">${s.empty[tab]}</li>`;return}
+ $("#list").innerHTML=L.map((it,i)=>{const on=i===sel,ex=on&&open;
+  const btn=s.kv?`<button data-i="${i}" aria-expanded="${ex}"><span>${it.k}</span><span class="v">${ex?it.f:it.v}</span><span class="pm" aria-hidden="true">${ex?"−":"+"}</span></button>`
+   :`<button data-i="${i}" aria-pressed="${on}"><span>${it.k}</span><span class="tag" ${it.tag?"":"hidden"}>${it.tag||""}</span><span class="v">${tab==="soon"&&s.tabs?'<span class="soon">SOON</span>':(it.v??"")}</span></button>`;
+  const arrow=s.tabs&&tab==="live"?`<a class="go" href="${it.u||"#"}" ${it.u?'target="_blank" rel="noopener"':'data-pending="1"'} aria-label="Open ${it.k} live site">↗</a>`:"";
+  return `<li class="${on?"sel":""}">${btn}${arrow}</li>`}).join("")}
+function pick(i,focus,toggle){const L=items();if(!L)return;if(!L.length){rows();$("#desc").innerHTML=`<p>In the meantime, see current work on GitHub.</p><p><a href="https://${ME.gh}" target="_blank" rel="noopener">${ME.gh} ↗</a></p>`;return}i=(i+L.length)%L.length;
+ if(S[cur].kv)open=toggle&&i===sel?!open:1;sel=i;const it=L[sel];rows();
+ let h=it.d;if(cur==="skills")h=`<div class="meter"><i style="width:${it.v}%"></i></div>`+h;
+ if(S[cur].tabs&&tab==="live")h+=it.u?`<p><a href="${it.u}" target="_blank" rel="noopener">Visit live site ↗</a></p>`:`<p class="dim">Live link coming soon.</p>`;
+ $("#desc").innerHTML=h;if(focus)$("#list").querySelectorAll("button")[sel]?.focus()}
+
+// terminal
+function print(t,cls){const h=`<p${cls?` class="${cls}"`:""}>${t}</p>`;log.push(h);if(log.length>200)log.shift();const o=$("#out");if(o){o.insertAdjacentHTML("beforeend",h);o.scrollTop=1e9}}
+const C=c=>`<span class="c" data-c="${c}">${c}</span>`;
+const CMDS={
+ help(){print("COMMANDS");[["about","profile screen"],["projects","project vault"],["skills","skill tree"],["industries","projects by industry"],["experience","work log"],["contact","comms"],["quests","quest log"],["play","snake — score 5 for XP"],["whoami","your stats"],["clear","clear screen"]].forEach(([c,d])=>print(`  ${C(c)}  <span class="dim">— ${d}</span>`));print("  …plus a few hidden ones.","dim")},
+ quests(){Q.forEach(q=>print(`${done.has(q[0])?"■":"□"} ${q[1]} <span class="dim">+${q[2]}</span>`))},
+ whoami(){print(`visitor · LVL ${lvl()} · ${xp} XP · ${done.size}/${Q.length} quests`)},
+ clear(){log=[];$("#out").innerHTML=""},
+ play(){startGame()},
+ sudo(){print("Nice try. Incident reported to… me. Have some XP.");quest("secret")},
+ coffee(){print("    ( (\n     ) )\n  ........\n  |      |]\n  \\      /\n   `----'\nFuel loaded.");quest("secret")},
+ hire(){print("Excellent choice. Opening comms…");quest("secret");setTimeout(()=>go("contact"),700)},
+ "$$$"(){print("$$$ detected… opening the vault.");quest("secret");setTimeout(()=>go("donate"),700)},
+ reset(){xp=0;done=new Set();save();hud();print("Progress reset.")}};
+["about","projects","industries","skills","experience","contact"].forEach(k=>CMDS[k]=()=>go(k,true));
+function run(raw){const line=raw.trim();print(`visitor@mebi:~$ ${esc(line)}`);if(!line)return;hist.push(line);hi=hist.length;const c=line.toLowerCase().split(/\s+/)[0];(CMDS[c]||(()=>print(`command not found: ${esc(c)} — try ${C("help")}`)))()}
+
+// snake
+let sn,dir,nd,food,score,tm;
+function startGame(){const g=$("#game"),cv=$("#cv");if(!g)return;print("snake.exe — eat 5 bytes for the quest","dim");sn=[[10,10],[9,10],[8,10]];dir=nd=[1,0];score=0;place();g.classList.add("on");clearInterval(tm);tm=setInterval(tick,130);$("#cmd").blur()}
+function place(){do food=[Math.random()*20|0,Math.random()*20|0];while(sn.some(s=>s[0]===food[0]&&s[1]===food[1]))}
+function endGame(){clearInterval(tm);const g=$("#game");if(!g)return;g.classList.remove("on");print(`game over · score ${score}${score>=5?"":" — reach 5 for the quest. "+C("play")}`);if(score>=5)quest("play");$("#cmd")?.focus()}
+function tick(){const cv=$("#cv");if(!cv)return clearInterval(tm);const x=cv.getContext("2d");dir=nd;const h=[(sn[0][0]+dir[0]+20)%20,(sn[0][1]+dir[1]+20)%20];if(sn.some(s=>s[0]===h[0]&&s[1]===h[1]))return endGame();sn.unshift(h);if(h[0]===food[0]&&h[1]===food[1]){score++;place()}else sn.pop();
+ x.fillStyle="#0d1a12";x.fillRect(0,0,20,20);x.fillStyle="#e8ffe8";x.fillRect(food[0],food[1],1,1);x.fillStyle="#1dff86";sn.forEach(s=>x.fillRect(s[0],s[1],1,1))}
+const D={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+let ts;
+document.addEventListener("touchstart",e=>{if(e.target.closest("#game"))ts=e.touches[0]},{passive:true});
+document.addEventListener("touchend",e=>{if(!ts||!$("#game.on"))return;const t=e.changedTouches[0],dx=t.clientX-ts.clientX,dy=t.clientY-ts.clientY;ts=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;const v=Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)];if(v[0]!==-dir[0]||v[1]!==-dir[1])nd=v});
+
+// wiring
+$("#nav").innerHTML=ORDER.map(k=>`<button data-s="${k}">${S[k].t}</button>`).join("");
+const step=d=>go(ORDER[(ORDER.indexOf(cur)+d+ORDER.length)%ORDER.length]);
+$("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);
+document.addEventListener("click",e=>{const n=e.target.closest("nav button");if(n)return go(n.dataset.s);
+ const o=e.target.closest(".list button");if(o)return pick(+o.dataset.i,true,true);
+ const tb=e.target.closest("[data-tab]");if(tb){tab=tb.dataset.tab;document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b===tb));sel=0;return pick(0)}
+ const jp=e.target.closest("[data-jump]");if(jp){tab="live";go("projects");return pick(+jp.dataset.jump)}
+ const pd=e.target.closest("[data-pending]");if(pd){e.preventDefault();return toast(pd.dataset.msg||"Live link coming soon")}
+ if(e.target.closest("[data-q]"))return qtoggle();
+ if(!e.target.closest("#qcard"))qtoggle(false);
+ const cp=e.target.closest("[data-copy]");if(cp){navigator.clipboard?.writeText(cp.dataset.copy).then(()=>toast("Email copied"),()=>toast(cp.dataset.copy));return}
+ const c=e.target.closest(".c");if(c)return run(c.dataset.c);
+ if(e.target.closest(".term")&&!getSelection().toString())$("#cmd")?.focus()});
+document.addEventListener("keydown",e=>{
+ if($("#game.on")){if(e.key==="Escape")return endGame();const v=D[e.key];if(v){e.preventDefault();if(v[0]!==-dir[0]||v[1]!==-dir[1])nd=v}return}
+ if(e.target.id==="cmd"){const i=e.target;
+  if(e.key==="Enter"){run(i.value);i.value=""}
+  else if(e.key==="ArrowUp"){if(hi>0)i.value=hist[--hi];e.preventDefault()}
+  else if(e.key==="ArrowDown"){hi=Math.min(hist.length,hi+1);i.value=hist[hi]||""}
+  else if(e.key==="Tab"){e.preventDefault();const m=Object.keys(CMDS).filter(n=>n.startsWith(i.value.trim())&&!["sudo","coffee","hire","reset","$$$"].includes(n));if(m.length===1)i.value=m[0];else if(m.length)print(m.join("  "),"dim")}
+  else if(e.key==="Escape")i.blur();return}
+ if(e.key==="Escape")return qtoggle(false);
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key.toLowerCase();
+ if(k==="a"||e.key==="ArrowLeft")step(-1);else if(k==="d"||e.key==="ArrowRight")step(1);
+ else if(e.key==="Enter"&&e.target.closest(".list"))return;
+ else if(e.key==="ArrowDown"||k==="s"){e.preventDefault();pick(sel+1,true)}
+ else if(e.key==="ArrowUp"||k==="w"){e.preventDefault();pick(sel-1,true)}
+ else if(/^[1-7]$/.test(k))go(ORDER[+k-1]);
+ else if(k==="`"||k==="t"){e.preventDefault();go("terminal")}});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h!==cur&&S[h])go(h)});
+
+// VHS clock
+const t0=Date.now();setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),p=n=>String(n).padStart(2,"0");$("#clock").textContent=`SP ${p(s/3600|0)}:${p(s/60%60|0)}:${p(s%60)}`},1000);
+
+hud();go(S[location.hash.slice(1)]?location.hash.slice(1):"about");
+}
+</script>
+</body>
+</html>
