@@ -101,7 +101,8 @@ nav .done::after{content:"*";color:var(--g)}
 .meter{height:12px;border:2px solid var(--g);margin:6px 0 12px;max-width:320px}.meter i{display:block;height:100%;background:var(--g)}
 /* status bar */
 .status{position:absolute;left:clamp(30px,4vw,56px);right:clamp(30px,4vw,56px);bottom:26px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:16px}
-.status .xp{flex:1;display:flex;align-items:center;gap:10px;min-width:160px}
+.status .xp{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:160px}
+.status .qn{margin-left:auto;white-space:nowrap}
 .xpbar{flex:1;height:12px;border:2px solid var(--g);max-width:340px}.xpbar i{display:block;height:100%;width:0;background:var(--g);transition:width .5s}
 /* terminal screen */
 .term{grid-column:1/-1;height:min(400px,50vh);margin-top:56px;display:flex;flex-direction:column;position:relative}
@@ -119,9 +120,9 @@ nav .done::after{content:"*";color:var(--g)}
 #toast.on{transform:translate(-50%,0);opacity:1}
 @media(max-width:760px){
  body{padding:40px 10px 10px}.osd{font-size:17px;top:10px}
- .grid{grid-template-columns:minmax(0,1fr);margin-top:56px;gap:14px}
+ .grid{grid-template-columns:minmax(0,1fr);margin-top:24px;gap:14px}
  .side{order:-1;flex-direction:row;gap:14px}.icon{height:96px;flex:none;width:96px}.desc{min-height:0;flex:1;font-size:15px;padding-top:10px}
- .acts{top:40px;flex-direction:row;left:28px;right:auto}
+ .acts{display:none}
  .list button{min-height:40px;padding:3px 10px}
  .screen{padding:30px 22px 110px}.title{left:30px;font-size:21px;padding:0 10px}
  .term{height:56vh;margin-top:0}
@@ -140,7 +141,7 @@ nav .done::after{content:"*";color:var(--g)}
     <div class="title" id="title">WELCOME TO LEVEL 1</div>
     <div class="acts"><button class="act" id="prev">Prev <b>A</b></button><button class="act" id="next">Next <b>D</b></button></div>
     <div class="grid" id="grid"></div>
-    <div class="status"><button class="xp" data-q aria-expanded="false" aria-controls="qcard"><span id="lv">LVL 1</span> XP <span class="xpbar"><i id="xpb"></i></span> <span id="xpt">0/145</span> <span aria-hidden="true">▴</span></button><button data-q aria-expanded="false" aria-controls="qcard"><span id="qs">QUESTS 0/8</span> <span aria-hidden="true">▴</span></button></div>
+    <div class="status"><button class="xp" data-q aria-expanded="false" aria-controls="qcard" aria-label="Show level and quest log"><span id="lv">LVL 1</span> XP <span class="xpbar"><i id="xpb"></i></span> <span id="xpt">0/160</span><span class="qn"><span id="qs">QUESTS 0/9</span> <span aria-hidden="true">▴</span></span></button></div>
     <div class="qcard" id="qcard" role="region" aria-label="Quest log"></div>
   </section>
 </div>
@@ -184,8 +185,8 @@ const S={
   {k:"Microsoft Nigeria",v:"2017",d:"<p>Intern · July — August 2017</p><p class='dim'>Coordinated 2 trainings by the Azure team for the Microsoft partner ecosystem, and supported office administration.</p>"}]},
  contact:{t:"Contact",ic:"radio",kv:1,items:[
   {k:"Email",v:"dumebi…",f:ME.email,d:`<p>Get in touch about roles, projects or collaborations.</p><button class="cbtn" data-copy="${ME.email}">Copy address</button>`},
-  {k:"GitHub",v:"@Mebi-On",f:ME.gh,d:`<p>Code and projects.</p><p><a href="https://${ME.gh}" target="_blank" rel="noopener">Open GitHub ↗</a></p>`},
-  {k:"LinkedIn",v:"/in/chukwudumebi…",f:ME.li,d:`<p>Full work history and profile.</p><p><a href="https://${ME.li}" target="_blank" rel="noopener">Open LinkedIn ↗</a></p>`},
+  {k:"GitHub",v:"@Mebi-On",f:ME.gh,d:`<p><a href="https://${ME.gh}" target="_blank" rel="noopener">${ME.gh}</a></p><p class="dim">Code and projects.</p>`},
+  {k:"LinkedIn",v:"/in/chukwudumebi…",f:ME.li,d:`<p><a href="https://${ME.li}" target="_blank" rel="noopener">${ME.li}</a></p><p class="dim">Full work history and profile.</p>`},
   {k:"Location",v:"Lagos",f:ME.loc+" · UTC+1",d:"<p>Based in Lagos, Nigeria (West Africa Time, UTC+1). Open to working remotely.</p>"}]},
  terminal:{t:"Terminal",ic:"term"}};
 const LVL={Beginner:30,Intermediate:50,Advanced:70,Expert:90};
