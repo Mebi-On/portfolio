@@ -59,6 +59,7 @@ nav .done::after{content:"*";color:var(--g)}
 .list button{display:grid;grid-template-columns:minmax(0,1fr) auto 4ch;gap:12px;align-items:center;width:100%;font:inherit;font-size:clamp(17px,1.8vw,20px);color:var(--g);background:none;border:0;padding:5px 12px;min-height:44px;text-align:left;cursor:pointer}
 .list button .tag{font-size:13px;border:1.5px solid currentColor;border-radius:3px;padding:0 4px;opacity:.85}
 .list button .v{text-align:right}
+.list.sk button{grid-template-columns:minmax(0,1fr) auto 12ch}
 .list.kv button{grid-template-columns:auto minmax(0,1fr) 1.2em}
 .list.kv .v{overflow-wrap:anywhere}.list .pm{text-align:right;opacity:.7}
 .list .go{flex:none;width:52px;display:grid;place-items:center;font-size:22px;color:var(--g);text-decoration:none;border-left:1px solid var(--g3)}
@@ -153,7 +154,7 @@ const S={
  about:{t:"About",ic:"person",kv:1,items:[
   {k:"Name",v:"Chukwudumebi",f:"Chukwudumebi Onwusah",d:"<p>Chukwudumebi Onwusah — Mebi-On on GitHub.</p>"},
   {k:"Class",v:"Developer",f:"Software developer",d:"<p>Software developer working across Python, Java, Flutter, Node.js, PHP, TypeScript and React, with an engineering background from Carleton University. Brings a strong work ethic, commitment and integrity built through internships and academic work.</p>"},
-  {k:"Experience",v:"Since 2016",f:"IT since 2016 · dev since 2021",d:"<p>Started out heading the IT department at Dominion City, interned at Microsoft Nigeria and Frog Technologies, and most recently helped maintain a live app at BleeQ.</p>"},
+  {k:"Experience",v:"Since 2023",f:"Dev since 2023",d:"<p>Building software since 2023 — most recently helping maintain a live app at BleeQ, after internships at Frog Technologies and Microsoft Nigeria.</p>"},
   {k:"Base",v:"Lagos",f:"Lagos, Nigeria · UTC+1",d:"<p>Based in Lagos, Nigeria (West Africa Time, UTC+1).</p>"},
   {k:"Training",v:"Semicolon",f:"Semicolon Native · 2026",d:"<p>Software engineering training at Semicolon (Native programme), graduating in 2026.</p>"},
   {k:"Education",v:"Carleton",f:"B.Eng. Mechanical, Carleton · 2025",d:"<p>Bachelor's in Mechanical Engineering at Carleton University, graduating 2025. Honour graduate in high school.</p>"}]},
@@ -169,25 +170,25 @@ const S={
   {k:"Fintech",d:"<p>Payments, savings and money tools.</p>"},
   {k:"Health",d:"<p>Tools for clinics, patients and wellbeing.</p>"}]},
  skills:{t:"Skills",ic:"chip",items:[
-  {k:"TypeScript",v:75,tag:"TAG",d:"<p>Typed JavaScript for safer, easier-to-maintain front-end and back-end code.</p>"},
-  {k:"React",v:75,tag:"TAG",d:"<p>Building interactive, component-based user interfaces for the web.</p>"},
-  {k:"Node.js",v:70,tag:"TAG",d:"<p>JavaScript on the server: APIs, services and tooling.</p>"},
-  {k:"HTML & CSS",v:80,d:"<p>Structuring and styling responsive web pages.</p>"},
-  {k:"Python",v:70,d:"<p>Scripting, automation and general-purpose programming.</p>"},
-  {k:"Java",v:65,d:"<p>Object-oriented programming and backend fundamentals.</p>"},
-  {k:"PHP",v:60,d:"<p>Server-side web development — used to build a time-management app during the Frog Technologies internship.</p>"},
-  {k:"Flutter",v:60,d:"<p>Cross-platform mobile apps from a single codebase.</p>"}]},
+  {k:"TypeScript",v:"Advanced",tag:"TAG",d:"<p>Typed JavaScript for safer, easier-to-maintain front-end and back-end code.</p>"},
+  {k:"React",v:"Advanced",tag:"TAG",d:"<p>Building interactive, component-based user interfaces for the web.</p>"},
+  {k:"Node.js",v:"Advanced",tag:"TAG",d:"<p>JavaScript on the server: APIs, services and tooling.</p>"},
+  {k:"HTML & CSS",v:"Advanced",d:"<p>Structuring and styling responsive web pages.</p>"},
+  {k:"Python",v:"Advanced",d:"<p>Scripting, automation and general-purpose programming.</p>"},
+  {k:"Java",v:"Intermediate",d:"<p>Object-oriented programming and backend fundamentals.</p>"},
+  {k:"PHP",v:"Intermediate",d:"<p>Server-side web development — used to build a time-management app during the Frog Technologies internship.</p>"},
+  {k:"Flutter",v:"Intermediate",d:"<p>Cross-platform mobile apps from a single codebase.</p>"}]},
  experience:{t:"Experience",ic:"case",items:[
   {k:"Build 4 Balance",v:"2025",d:"<p>July — November 2025</p><p class='dim'>Fixed bugs and assisted in maintaining a live app in production.</p>"},
   {k:"Frog Technologies",v:"2021",d:"<p>Intern · July — October 2021</p><p class='dim'>Built a simple PHP time-management app, and reviewed tasks during daily stand-ups for a 6-person dev team.</p>"},
-  {k:"Microsoft Nigeria",v:"2017",d:"<p>Intern · July — August 2017</p><p class='dim'>Coordinated 2 trainings by the Azure team for the Microsoft partner ecosystem, and supported office administration.</p>"},
-  {k:"Dominion City",v:"2016",d:"<p>Head, IT Department · July 2016 — October 2019</p><p class='dim'>Managed IT equipment and setup for church services and teen programmes, mentored 3 people in the department, and built annual IT strategies with the teen pastor to improve engagement and delivery.</p>"}]},
+  {k:"Microsoft Nigeria",v:"2017",d:"<p>Intern · July — August 2017</p><p class='dim'>Coordinated 2 trainings by the Azure team for the Microsoft partner ecosystem, and supported office administration.</p>"}]},
  contact:{t:"Contact",ic:"radio",kv:1,items:[
   {k:"Email",v:"dumebi…",f:ME.email,d:`<p>Get in touch about roles, projects or collaborations.</p><button class="cbtn" data-copy="${ME.email}">Copy address</button>`},
   {k:"GitHub",v:"@Mebi-On",f:ME.gh,d:`<p>Code and projects.</p><p><a href="https://${ME.gh}" target="_blank" rel="noopener">Open GitHub ↗</a></p>`},
   {k:"LinkedIn",v:"/in/chukwudumebi…",f:ME.li,d:`<p>Full work history and profile.</p><p><a href="https://${ME.li}" target="_blank" rel="noopener">Open LinkedIn ↗</a></p>`},
   {k:"Location",v:"Lagos",f:ME.loc+" · UTC+1",d:"<p>Based in Lagos, Nigeria (West Africa Time, UTC+1). Open to working remotely.</p>"}]},
  terminal:{t:"Terminal",ic:"term"}};
+const LVL={Beginner:30,Intermediate:50,Advanced:70,Expert:90};
 const ORDER=Object.keys(S);
 const DONATE=""; // paste the donation link here
 const dbtn=l=>DONATE?`<a class="cbtn" href="${DONATE}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">${l} ↗</a>`:`<button class="cbtn" data-pending data-msg="Donation link coming soon">${l}</button>`;
@@ -231,19 +232,19 @@ function go(id,focus){if(!S[id])id="about";cur=id;sel=0;open=0;qtoggle(false);
  if(id==="terminal"){g.innerHTML=`<div class="term"><div id="out" role="log"></div><div class="in"><label for="cmd">visitor@mebi:~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div id="game"><canvas id="cv" width="20" height="20" aria-label="Snake game"></canvas><p>arrows / swipe · esc quits</p></div></div>`;
   if(!log.length){print(`MEBI-OS v2.6 · ${ME.name}, ${ME.role}`);print("Type 'help' for commands, or 'play' for snake.","dim")}else $("#out").innerHTML=log.join("");
   $("#out").scrollTop=1e9;if(matchMedia("(min-width:761px)").matches)$("#cmd").focus()}
- else{const s=S[id];g.innerHTML=`<div>${s.tabs?`<div class="sub">${Object.entries(s.tabs).map(([k,l])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${l}</button>`).join("")}</div>`:""}<ul class="list${s.kv?" kv":""}" id="list" aria-label="${s.t}"></ul></div><div class="side"><div class="icon">${svgIcon(s.ic)}</div><div class="desc" id="desc"></div></div>`;
+ else{const s=S[id];g.innerHTML=`<div>${s.tabs?`<div class="sub">${Object.entries(s.tabs).map(([k,l])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${l}</button>`).join("")}</div>`:""}<ul class="list${s.kv?" kv":""}${id==="skills"?" sk":""}" id="list" aria-label="${s.t}"></ul></div><div class="side"><div class="icon">${svgIcon(s.ic)}</div><div class="desc" id="desc"></div></div>`;
   pick(0,focus)}
  quest(id)}
 const items=()=>S[cur].tabs&&tab==="soon"?S[cur].soon:S[cur].items;
 function rows(){const s=S[cur],L=items();if(!L.length){$("#list").innerHTML=`<li class="empty">${s.empty[tab]}</li>`;return}
  $("#list").innerHTML=L.map((it,i)=>{const on=i===sel,ex=on&&open;
   const btn=s.kv?`<button data-i="${i}" aria-expanded="${ex}"><span>${it.k}</span><span class="v">${ex?it.f:it.v}</span><span class="pm" aria-hidden="true">${ex?"−":"+"}</span></button>`
-   :`<button data-i="${i}" aria-pressed="${on}"><span>${it.k}</span><span class="tag" ${it.tag?"":"hidden"}>${it.tag||""}</span><span class="v">${tab==="soon"&&s.tabs?'<span class="soon">SOON</span>':(it.v??"")}</span></button>`;
+   :`<button data-i="${i}" aria-pressed="${on}"><span>${it.k}</span><span class="tag" ${it.tag?"":'style="visibility:hidden"'}>${it.tag||""}</span><span class="v">${tab==="soon"&&s.tabs?'<span class="soon">SOON</span>':(it.v??"")}</span></button>`;
   const arrow=s.tabs&&tab==="live"?`<a class="go" href="${it.u||"#"}" ${it.u?'target="_blank" rel="noopener"':'data-pending="1"'} aria-label="Open ${it.k} live site">↗</a>`:"";
   return `<li class="${on?"sel":""}">${btn}${arrow}</li>`}).join("")}
 function pick(i,focus,toggle){const L=items();if(!L)return;if(!L.length){rows();$("#desc").innerHTML=`<p>In the meantime, see current work on GitHub.</p><p><a href="https://${ME.gh}" target="_blank" rel="noopener">${ME.gh} ↗</a></p>`;return}i=(i+L.length)%L.length;
  if(S[cur].kv)open=toggle&&i===sel?!open:1;sel=i;const it=L[sel];rows();
- let h=it.d;if(cur==="skills")h=`<div class="meter"><i style="width:${it.v}%"></i></div>`+h;
+ let h=it.d;if(cur==="skills")h=`<div class="meter"><i style="width:${LVL[it.v]}%"></i></div><p class="dim">Level: ${it.v}</p>`+h;
  if(S[cur].tabs&&tab==="live")h+=it.u?`<p><a href="${it.u}" target="_blank" rel="noopener">Visit live site ↗</a></p>`:`<p class="dim">Live link coming soon.</p>`;
  $("#desc").innerHTML=h;if(focus)$("#list").querySelectorAll("button")[sel]?.focus()}
 
